@@ -1,0 +1,7 @@
+# Salesforce CLI local state (auth, caches). Keep .sf/config.json for the default org alias.
+.sf/*
+!.sf/config.json
+.sfdx/
+.localdevserver/
+node_modules/
+.DS_Store
