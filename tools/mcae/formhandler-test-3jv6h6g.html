@@ -185,23 +185,22 @@
   });
 
   document.getElementById('fillBtn').addEventListener('click', () => {
-    const ts = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
     const sample = {
-      email: `mcae.test+${ts}@example.com`,
-      name: '테스트',
-      phone: '010-0000-0000',
-      company: '테스트회사',
-      industry: '제조',
-      company_size: '50~99명',
-      job_function: '마케팅',
-      job_function_other: '',
-      position: '과장',
-      interest_solution: '테스트 솔루션',
-      message: '폼핸들러 테스트입니다.',
-      download_asset: '테스트 자료',
-      submitted_from: 'test-page'
+      email: 'orkjung@gmail.com',
+      name: '이정우',
+      phone: '010-5510-4746',
+      company: '디스커션',
+      industry: '경영컨설팅',
+      company_size: '30',
+      job_function: '연구개발',
+      job_function_other: '아키텍쳐',
+      position: '실장',
+      interest_solution: '위생용품 소개서',
+      message: '폼 핸들러 테스트',
+      download_asset: '위생용품 소개서',
+      submitted_from: '위생용품 소개서'
     };
-    Object.entries(sample).forEach(([k, v]) => { form.elements[k].value = v; });
+    Object.entries(sample).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
     document.getElementById('consent_delivery').checked = true;
     document.getElementById('consent_marketing').checked = true;
     updatePreview();

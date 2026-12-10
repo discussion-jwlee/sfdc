@@ -96,17 +96,17 @@
       <div class="row">
         <label>개인정보수집이용동의(필수)<code>Usedpersonaldatafordelivery</code></label>
         <div class="chk">
-          <input type="checkbox" id="consent_delivery" name="Usedpersonaldatafordelivery" value="Y">
+          <input type="checkbox" id="consent_delivery" name="Usedpersonaldatafordelivery" value="true">
           <span>체크 시 전송값</span>
-          <input type="text" class="chk-value" data-for="consent_delivery" value="Y">
+          <input type="text" class="chk-value" data-for="consent_delivery" value="true">
         </div>
       </div>
       <div class="row">
         <label>마케팅수집이용동의(선택)<code>Usedpersonaldataformarketing</code></label>
         <div class="chk">
-          <input type="checkbox" id="consent_marketing" name="Usedpersonaldataformarketing" value="Y">
+          <input type="checkbox" id="consent_marketing" name="Usedpersonaldataformarketing" value="true">
           <span>체크 시 전송값</span>
-          <input type="text" class="chk-value" data-for="consent_marketing" value="Y">
+          <input type="text" class="chk-value" data-for="consent_marketing" value="true">
         </div>
       </div>
       <p class="hint">체크박스 전송값은 MCAE 커스텀 필드의 Value(예: Y / true / 동의)와 일치하도록 바꿔 쓰세요. 체크 해제 시 해당 파라미터는 전송되지 않습니다.</p>
@@ -169,19 +169,22 @@
   });
 
   document.getElementById('fillBtn').addEventListener('click', () => {
-    const ts = new Date().toISOString().replace(/\D/g, '').slice(0, 14);
     const sample = {
-      email: `mcae.test+${ts}@example.com`,
-      name: '테스트',
-      phone: '010-0000-0000',
-      company: '테스트회사',
-      job_function: '마케팅',
-      job_function_other: '',
-      position: '과장',
-      download_asset: '테스트 자료',
-      submitted_from: 'test-page'
+      email: 'orkjung@gmail.com',
+      name: '이정우',
+      phone: '010-5510-4746',
+      company: '디스커션',
+      industry: '경영컨설팅',
+      company_size: '30',
+      job_function: '연구개발',
+      job_function_other: '아키텍쳐',
+      position: '실장',
+      interest_solution: '위생용품 소개서',
+      message: '폼 핸들러 테스트',
+      download_asset: '위생용품 소개서',
+      submitted_from: '위생용품 소개서'
     };
-    Object.entries(sample).forEach(([k, v]) => { form.elements[k].value = v; });
+    Object.entries(sample).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
     document.getElementById('consent_delivery').checked = true;
     document.getElementById('consent_marketing').checked = true;
     updatePreview();
