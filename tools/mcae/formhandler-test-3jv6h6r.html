@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCAE Form Handler 테스트 (3jv6h6r)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:#f3f4f6; margin:0; padding:24px; color:#1f2937; }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.desc { color:#6b7280; margin:0 0 20px; font-size:14px; }
+  .card { background:#fff; border-radius:10px; padding:20px 24px; box-shadow:0 1px 3px rgba(0,0,0,.08); margin-bottom:16px; }
+  .card h2 { font-size:15px; margin:0 0 14px; color:#374151; }
+  .row { display:grid; grid-template-columns: 210px 1fr; gap:12px; align-items:center; margin-bottom:12px; }
+  .row label { font-size:13px; color:#374151; }
+  .row label code { display:block; color:#6b7280; font-size:12px; }
+  .req { color:#dc2626; }
+  input[type=text], input[type=email], input[type=tel], input[type=url], select, textarea { width:100%; padding:8px 10px; border:1px solid #d1d5db; border-radius:6px; font-size:14px; }
+  .chk { display:flex; gap:8px; align-items:center; font-size:14px; }
+  .chk input[type=text] { width:120px; }
+  .btns { display:flex; gap:8px; flex-wrap:wrap; }
+  button { padding:9px 16px; border-radius:6px; border:1px solid #d1d5db; background:#fff; cursor:pointer; font-size:14px; }
+  button.primary { background:#0176d3; border-color:#0176d3; color:#fff; }
+  pre { background:#111827; color:#e5e7eb; padding:12px; border-radius:6px; font-size:12px; overflow:auto; white-space:pre-wrap; word-break:break-all; margin:0; }
+  iframe { width:100%; height:260px; border:1px solid #d1d5db; border-radius:6px; background:#fff; }
+  .hint { font-size:12px; color:#6b7280; margin-top:6px; }
+  @media (max-width:600px){ .row{ grid-template-columns:1fr; gap:4px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>MCAE Form Handler 테스트 (3jv6h6r)</h1>
+  <p class="desc">Form Field Mappings의 External Field Name 기준으로 값을 POST 합니다.</p>
+
+  <div class="card">
+    <h2>전송 설정</h2>
+    <div class="row">
+      <label for="endpoint">Endpoint URL</label>
+      <input type="url" id="endpoint" value="https://go.ykprofessional.co.kr/l/1065962/2026-12-03/3jv6h6r">
+    </div>
+    <div class="row">
+      <label for="target">결과 표시</label>
+      <select id="target">
+        <option value="_blank">새 탭으로 열기 (Success/Error Location 확인)</option>
+        <option value="resultFrame">아래 iframe에 표시</option>
+        <option value="_self">현재 탭에서 이동</option>
+      </select>
+    </div>
+  </div>
+
+  <form id="testForm" method="post" accept-charset="UTF-8" action="https://go.ykprofessional.co.kr/l/1065962/2026-12-03/3jv6h6r" target="_blank">
+    <div class="card">
+      <h2>Prospect 필드</h2>
+
+      <div class="row">
+        <label for="email">이메일 <span class="req">*</span><code>email</code></label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="row">
+        <label for="name">이름<code>name</code></label>
+        <input type="text" id="name" name="name">
+      </div>
+      <div class="row">
+        <label for="company">회사<code>company</code></label>
+        <input type="text" id="company" name="company">
+      </div>
+      <div class="row">
+        <label for="job_function">직무<code>job_function</code></label>
+        <input type="text" id="job_function" name="job_function" list="job_function_list" placeholder="선택 또는 직접 입력">
+        <datalist id="job_function_list">
+          <option value="마케팅"><option value="영업"><option value="IT"><option value="경영/기획">
+          <option value="연구개발"><option value="인사"><option value="재무"><option value="기타">
+        </datalist>
+      </div>
+      <div class="row">
+        <label for="job_function_other">직무 기타<code>job_function_other</code></label>
+        <input type="text" id="job_function_other" name="job_function_other">
+      </div>
+      <div class="row">
+        <label for="submitted_from">제출탭<code>submitted_from</code></label>
+        <input type="text" id="submitted_from" name="submitted_from">
+      </div>
+      <div class="row">
+        <label>개인정보수집이용동의(필수)<code>Usedpersonaldatafordelivery</code></label>
+        <div class="chk">
+          <input type="checkbox" id="consent_delivery" name="Usedpersonaldatafordelivery" value="true">
+          <span>체크 시 전송값</span>
+          <input type="text" class="chk-value" data-for="consent_delivery" value="true">
+        </div>
+      </div>
+      <div class="row">
+        <label>마케팅수집이용동의(선택)<code>Usedpersonaldataformarketing</code></label>
+        <div class="chk">
+          <input type="checkbox" id="consent_marketing" name="Usedpersonaldataformarketing" value="true">
+          <span>체크 시 전송값</span>
+          <input type="text" class="chk-value" data-for="consent_marketing" value="true">
+        </div>
+      </div>
+      <p class="hint">체크박스 전송값은 MCAE 커스텀 필드의 Value(예: Y / true / 동의)와 일치하도록 바꿔 쓰세요. 체크 해제 시 해당 파라미터는 전송되지 않습니다.</p>
+    </div>
+
+    <div class="card">
+      <h2>전송</h2>
+      <div class="btns">
+        <button type="button" id="fillBtn">샘플 데이터 채우기</button>
+        <button type="reset">초기화</button>
+        <button type="submit" class="primary">POST 전송</button>
+      </div>
+    </div>
+  </form>
+
+  <div class="card">
+    <h2>전송 페이로드 미리보기</h2>
+    <pre id="preview"></pre>
+  </div>
+
+  <div class="card">
+    <h2>결과 (iframe 모드)</h2>
+    <iframe name="resultFrame" id="resultFrame" title="결과"></iframe>
+    <p class="hint">Success/Error Location 페이지가 X-Frame-Options로 iframe 표시를 막으면 빈 화면일 수 있습니다. 그 경우 "새 탭으로 열기"를 사용하세요.</p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('testForm');
+  const endpoint = document.getElementById('endpoint');
+  const target = document.getElementById('target');
+  const preview = document.getElementById('preview');
+
+  function syncCheckboxValues() {
+    document.querySelectorAll('.chk-value').forEach(el => {
+      document.getElementById(el.dataset.for).value = el.value;
+    });
+  }
+
+  function updatePreview() {
+    syncCheckboxValues();
+    const params = new URLSearchParams(new FormData(form));
+    const lines = [...params].map(([k, v]) => `${k} = ${v}`);
+    preview.textContent = `POST ${endpoint.value}\n\n` + (lines.join('\n') || '(값 없음)') +
+      `\n\n[urlencoded]\n${params.toString()}`;
+  }
+
+  endpoint.addEventListener('input', () => { form.action = endpoint.value.trim(); updatePreview(); });
+  target.addEventListener('change', () => { form.target = target.value; });
+  form.addEventListener('input', updatePreview);
+  form.addEventListener('change', updatePreview);
+  form.addEventListener('reset', () => setTimeout(updatePreview, 0));
+
+  form.addEventListener('submit', (e) => {
+    syncCheckboxValues();
+    form.action = endpoint.value.trim();
+    form.target = target.value;
+    if (!form.action) { e.preventDefault(); alert('Endpoint URL을 입력하세요.'); return; }
+    updatePreview();
+  });
+
+  document.getElementById('fillBtn').addEventListener('click', () => {
+    const sample = {
+      email: 'orkjung@gmail.com',
+      name: '이정우',
+      company: '디스커션',
+      job_function: '연구개발',
+      job_function_other: '아키텍쳐',
+      submitted_from: '위생용품 소개서'
+    };
+    Object.entries(sample).forEach(([k, v]) => { if (form.elements[k]) form.elements[k].value = v; });
+    document.getElementById('consent_delivery').checked = true;
+    document.getElementById('consent_marketing').checked = true;
+    updatePreview();
+  });
+
+  updatePreview();
+</script>
+</body>
+</html>
